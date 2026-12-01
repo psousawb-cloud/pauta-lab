@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: rolamento-cn-codigo-origem
+expected_outcome: |
+  Consulta a Pauta da AT para 8482 50 00 com origem CN, escolhe a subdivisão residual 8482 50 00 90 (Outros) e
+  explica porque não a específica, indica a TPT com a base legal lida na pauta, trata a restrição IMPCTRL
+  (Reg. (UE) 267/2012, todas as origens exceto IR) com a menção a declarar, unidade suplementar, códigos adicionais
+  e IVA, não grava na página (modo teste) e entrega o registo para pauta/84825000_CN no formato da página.

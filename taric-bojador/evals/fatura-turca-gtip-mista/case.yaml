@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fatura-turca-gtip-mista
+expected_outcome: |
+  Usa só os 8 primeiros dígitos dos GTIP, agrupa as linhas 3 e 22 (mesmo NC8 e origem CN) e produz três registos:
+  85129090_CN, 73181595_TR e 40169300_TR, cada um com o TARIC de 10 dígitos confirmado na pauta, restrições,
+  menções, códigos adicionais, TPT e IVA. Aplica a união aduaneira (UAD 0 %) só às linhas de origem TR com A.TR e
+  não às de origem CN; para os parafusos de aço (cap. 73) trata CBAM e a menção do Reg. 833/2014. Não grava na página.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: descricao-oring-tr-atr
+expected_outcome: |
+  Classifica o O-ring na posição 4016 93 (juntas e semelhantes de borracha vulcanizada não endurecida) com
+  fundamentação RGI, confirma o TARIC de 10 dígitos na pauta para origem TR, indica a TPT e a UAD 0 % condicionada
+  à A.TR, as restrições e menções, IVA, e entrega o registo pauta/40169300_TR sem gravar na página.
