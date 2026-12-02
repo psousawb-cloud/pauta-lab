@@ -1,3 +1,6 @@
 taric-bojador-workspace/
 *.skill
-bojador-3/
+# página do Bojador 3: tem dados de clientes e a configuração do operador (fica só no Drive)
+bojador-3/*
+!bojador-3/ferramentas/
+bojador-3/ferramentas/saida/
