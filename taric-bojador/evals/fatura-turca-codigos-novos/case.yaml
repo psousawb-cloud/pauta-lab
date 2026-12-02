@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fatura-turca-codigos-novos
+expected_outcome: |
+  Produz três registos (40094200_TR, 85071020_TR, 85122000_CN) com o TARIC de 10 dígitos confirmado na pauta,
+  siglas da AT nas restrições, TPT com base legal, menções e IVA; para o farol de origem CN condiciona os 0 % da união
+  aduaneira à livre prática na Turquia e manda conferir o regime na declaração de exportação turca (3151). Não grava.

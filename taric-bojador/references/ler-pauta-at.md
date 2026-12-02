@@ -51,9 +51,10 @@
   - Y949 "Goods other than those described in the footnotes linked to the measure";
   - C067 "Import authorisation for restricted goods and technologies";
   - Y069 "Goods not consigned from Iran".
-- **Se não abrir:** em 2026-12-01 o `web_fetch` deu `connect_error`. Alternativas, a marcar ⚠️ secundária:
-  - TARBEL (Bélgica, `eservices.minfin.fgov.be/extTariffBrowser`), com as condições e as descrições dos certificados;
-  - `https://www.tariffnumber.com/<ano>/<NC8>`, que mostra os documentos e as notas por medida mas não explica as condições.
+- **Se não abrir** (em 2026-12-01 e 02 deu sempre `connect_error` ou página vazia pelo Parallel): não insistir. Uma tentativa, depois:
+  - `https://www.tariffnumber.com/<ano>/<NC8>`: lista, por medida, os documentos ("Documents: Y949, C067, Y069") e as notas. Não diz como as condições se ligam. ⚠️ secundária.
+  - `https://celna24.pl/en/customs-tariff/<10 dígitos>`: útil para ver as subdivisões TARIC. ⚠️ secundária.
+  - Descrições dos códigos de documento: `web_search` com o código (ex.: "Y824 TARIC certificate"). Páginas oficiais da Comissão ou de alfândegas nacionais (Zoll, Revenue, SPF Finances) valem mais que blogues.
 - **Códigos CBAM confirmados nas fontes oficiais:**
   - Y128: conta CBAM do declarante autorizado.
   - Y238: pedido de autorização pendente.

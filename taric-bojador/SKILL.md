@@ -35,10 +35,10 @@ URL de importação, por par e com a data de hoje (ou a data de aceitação prev
 ## 4. 🚫 Restrições, condições e menções
 Para cada linha das Restrições, e para as linhas de Direitos com condições "+":
 
-1. **Aplica-se a esta origem?** Ver a área geográfica e o `excl:`. Ignorar as linhas de outros países, mas dizer quais foram ignoradas.
+1. **Aplica-se a esta origem?** Ver a área geográfica e o `excl:`. Ignorar as linhas de outros países, mas dizer quais foram ignoradas. Em `restricoes` escrever a **sigla exata da coluna Medida da AT** (IMPCTRL, CBAM, ICI 077…), nunca a descrição do TARIC em inglês ("Import control"). A página e as regras do escritório trabalham com as siglas da AT, e o validador não consegue confirmar descrições livres.
 2. **Que documentos aceita a condição?** A página da AT só mostra "+". Os códigos de documento e o que cada um quer dizer estão no TARIC:
    `https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=AAAAMMDD&Area=<ISO2>&Taric=<10 dígitos>&LangDescr=en&ExpandAll=true`
-   Pôr todos os pares numa só chamada. Se o TARIC não responder, usar como alternativa o TARBEL belga ou o tariffnumber.com, marcados ⚠️ fonte secundária. Nunca descrever um código de documento de memória.
+   Pôr todos os pares numa só chamada e **tentar uma única vez**. Na iteração de testes de 2026-12, o TARIC da Comissão nunca abriu pelo Parallel e cada nova tentativa custou minutos. Se falhar, passar logo a `https://www.tariffnumber.com/<ano>/<NC8>`, que lista os documentos e as notas de cada medida, também numa só chamada e marcado ⚠️ fonte secundária. As descrições dos códigos procuram-se com `web_search` (ex.: "Y069 TARIC certificate"). Nunca descrever um código de documento de memória.
 3. **Que menção declarar?** A que os documentos do processo provam. Exemplo: em IMPCTRL (Reg. (UE) 267/2012), Y069 ("Goods not consigned from Iran") quando o transporte vem de outro país.
    - Se mais de uma for verdadeira, ver se há precedente nos registos da coleção `pauta` com a mesma sigla, para manter a coerência.
    - Se a escolha depender de um facto que não se tem (por exemplo, uma autorização), não a pôr em `mencoes`: listar as opções e marcar 🟡.
@@ -49,8 +49,13 @@ Para cada linha das Restrições, e para as linhas de Direitos com condições "
 
 ## 5. 💶 Direitos, preferência e IVA
 - **TPT:** a taxa e a base legal exatamente como a pauta as mostra. Linhas a 0 % com condições (SUSSH, AIRWO) **não** substituem a TPT, salvo se a condição estiver cumprida e documentada.
-- **Preferência / UAD (Turquia):** só com prova. A.TR para produtos industriais em livre prática; EUR.1 ou declaração de origem nos acordos. Escrever a taxa e a prova exigida.
-- **IVA:** taxa normal do Continente (23 %), salvo destino nas Regiões Autónomas ou verba de taxa reduzida provada. Neste último caso, o código adicional nacional (ex.: 1186) vai para `codAd`. Base: art. 18.º CIVA.
+- **Direitos específicos ou mistos** (EUR/100 kg, EUR/hl, componente agrícola, preço de entrada): escrever como a pauta mostra, por exemplo `TPT 124,50 EUR/100 kg`. Avisar ❗ que a página só calcula taxas em percentagem (`TPT x %`): a adição vai aparecer "sem taxa" e o direito calcula-se à mão, com a massa líquida.
+- **Preferência / UAD (Turquia):** só com prova. Escrever a taxa e a prova exigida.
+  - **A A.TR prova a livre prática na Turquia, não a origem** (Decisão n.º 1/95 do Conselho de Associação CE-Turquia). Mercadoria de outra origem (ex.: CN) em livre prática na Turquia também tem 0 % com A.TR. Seguir a regra `atr-origem-cn` da página, se existir.
+  - **Linhas de origem não turca com A.TR:** mandar confirmar na declaração de exportação turca que a linha não saiu em regime 3151 (reexportação após aperfeiçoamento ativo). Nesse regime a mercadoria não está em livre prática e paga a TPT.
+  - **A A.TR não serve para produtos agrícolas de base** (cap. 1–24, regime preferencial agrícola UE-Turquia, com EUR.1) **nem para os siderúrgicos do acordo CECA** (sobretudo cap. 72, com EUR.1). Nesses casos dizer que prova serve, se houver preferência, e não escrever "união aduaneira TR 0 %" em `direitos`.
+- **Outros acordos:** EUR.1, EUR-MED ou declaração de origem, conforme o acordo indicado na linha PREF.
+- **IVA:** ler a tabela do IVA da pauta para o destino (Continente, Açores, Madeira). Se a pauta mostrar uma taxa reduzida ou intermédia para o código, dizer qual e o código adicional associado, e explicar de que depende. O código adicional só vai para `codAd` quando a mercadoria cumpre a verba (Listas I/II do CIVA). Sem essa confirmação, usar a taxa normal e marcar 🟡. Base: art. 18.º CIVA.
 
 ## 6. 🧱 Construir e validar o registo
 - **Formato:** uma entrada por chave, no formato de `references/pagina-bojador.md`. Os campos lidos pela página são `taric`, `restricoes`, `direitos`, `mencoes`, `codAd` e `data`. Os campos de auditoria são `designacao`, `unidadeSupl`, `condicoes`, `codAdTaric`, `fontes`, `estado` e `gravadoPor`.

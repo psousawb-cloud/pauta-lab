@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: azeite-tr-atr-agricola
+expected_outcome: |
+  Classifica em 1509 20 (azeite virgem extra) e confirma o TARIC na pauta para TR; explica que a A.TR não dá o tratamento da
+  união aduaneira a este produto agrícola (preferência só com prova de origem, ex.: EUR.1); dá a TPT específica em EUR/100 kg
+  como na pauta e avisa que a página não a calcula; indica o IVA como a tabela da pauta mostra; registo 15092000_TR sem
+  'união aduaneira 0 %'. Não grava.
