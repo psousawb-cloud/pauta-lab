@@ -29,6 +29,7 @@
 | SUSSH, AIRWO | Linhas a 0 % com condições (+). Não substituem a TPT sem a condição cumprida e documentada |
 | UNSUP | Unidade suplementar (R 2658/87). A unidade aparece em Condições |
 | IMPCTRL | Controlo à importação. Visto com `excl: IR`, R 267/12 (Irão), e com área UA, R 692/14 e R 2022/263 |
+| Import control | Escrito assim, por extenso, na coluna Medida. Visto no cap. 73 (7318 15 82 90/CN): R 833/14, todas as origens exceto RU, nota CD 864, aço do anexo XVII. Documentos Y824, L139, L143, Y878, Y859. **Não é o IMPCTRL do Irão**: copiar "Import control" tal como está |
 | LPQ, LPR | Restrições da Coreia do Norte (KP), R 2015/936 e R 2017/1836. Só se a origem for KP |
 | CBAM | Mecanismo de ajustamento carbónico fronteiriço (Reg. (UE) 2023/956) |
 | ICI xxx | Linha nacional. O código adicional (Rxxx) escolhe-se pelas `regras` da página |

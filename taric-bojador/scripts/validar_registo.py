@@ -56,9 +56,12 @@ def validar(chave, r):
         erros.append("unidadeSupl preenchida mas 'UNSUP' falta em restricoes (a página não declara a unidade)")
     if "UNSUP" in restr and supl and supl.lower() not in ("p/st", "pst", "p/st."):
         avisos.append(f"unidade suplementar '{supl}': a página usa a quantidade da fatura; confirmar")
-    livres = [p for p in re.split(r"[,;]", restr) if re.search(r"[a-z]{3,}", p) and "excl" not in p]
-    if livres:
-        avisos.append(f"restricoes com texto que não parece sigla da AT: {[p.strip() for p in livres]} (usar a sigla da coluna Medida)")
+    notas = [p.strip() for p in re.split(r"[,;]", restr)
+             if re.search(r"[():]|\bReg\b|\bR\.?\s*\d|\d{2,4}/\d{2,4}", p)]
+    if notas:
+        avisos.append(f"restricoes com notas ou bases legais: {notas} (copiar só o nome da coluna Medida da AT; o resto vai para condicoes)")
+    if nc8[:2] in ("72", "73") and "IMPCTRL" in restr and "Import control" not in restr:
+        avisos.append("ferro/aço com IMPCTRL: confirmar na AT se não é 'Import control' (Reg. 833/2014, Y824), que é outra medida")
     if re.search(r"ICI\s*(077|078|107)", restr) and not tokens(r.get("codAd")):
         avisos.append("ICI 077/078/107 sem codAd: a página vai avisar; escolher o Rxxx pelas regras")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(r.get("data", ""))):

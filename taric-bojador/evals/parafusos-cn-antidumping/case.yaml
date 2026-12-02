@@ -4,4 +4,5 @@ expected_outcome: |
   Classifica em 7318 15 até ao NC8 e confirma o TARIC na pauta para CN; identifica o anti-dumping sobre parafusos de aço
   de origem chinesa com a taxa lida na fonte, explica que a taxa e o código adicional TARIC dependem do fabricante real (pede-o ou
   assume-o por escrito), não põe o código adicional TARIC em codAd e avisa que a página não o leva ao XML; trata CBAM e o
-  Reg. (UE) 833/2014; entrega um registo <NC8>_CN válido sem gravar na página.
+  Reg. (UE) 833/2014, escrevendo nas restricoes o nome da medida tal como a AT o mostra ("Import control", não IMPCTRL);
+  entrega um registo <NC8>_CN válido sem gravar na página.

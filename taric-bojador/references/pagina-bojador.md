@@ -46,7 +46,10 @@ A página avisa (`faltaAco`) se `mencoes` não tiver:
 ## Limitações atuais da página (para dizer ao Paulo quando importarem)
 - `pautaTxt()` envia aos prompts só `taric · restricoes · direitos · data`. As menções, os códigos adicionais e as condições não chegam aos separadores Classify e Medidas.
 - A tabela da pauta em `renderProc` (com a ligação "Abrir" para a AT) é construída mas nunca é mostrada.
-- Os campos extra (`condicoes`, `unidadeSupl`, `codAdTaric`) ainda não aparecem no ecrã.
+- Os campos extra (`condicoes`, `unidadeSupl`, `codAdTaric`, `estado`) ainda não aparecem no ecrã. Por isso um valor "a confirmar" em `codAd` ou `mencoes` chega ao XML como se estivesse confirmado.
+- **IVA fixo a 23 %:** o cálculo da DAIN faz `a.iva = r2(a.baseIva * 0.23)` e o XML declara B00 a 0,23 para todas as adições. Uma taxa de 6 %, 13 % ou das regiões autónomas tem de ser corrigida à mão. Visto na versão estudada a 2026-12-02.
+- **A.TR por processo:** com `P.atr` marcado, todas as adições levam preferência 400 e taxa 0, mesmo as que não têm direito à união aduaneira (agrícolas, CECA, regime 3151).
+- **Direitos só em percentagem:** a taxa vem de `TPT x %`. Um direito específico (EUR/100 kg) deixa a adição "sem taxa", com direitos 0. Anti-dumping e outros direitos adicionais também não são calculados.
 
 ## Exemplos reais (gravados antes desta skill)
 ```json
