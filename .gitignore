@@ -6,3 +6,4 @@ bojador-3/*
 !bojador-3/manual/
 bojador-3/ferramentas/saida/
 notas-informativas-workspace/
+__pycache__/
