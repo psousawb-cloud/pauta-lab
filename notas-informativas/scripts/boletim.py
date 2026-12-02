@@ -93,6 +93,11 @@ def limpa_cliente(c):
     return re.sub(r"-+", "-", c).strip("-") or "GERAL"
 
 
+def generico(cliente):
+    """Rascunho sem cliente definido (fichas por confirmar): cliente vazio ou GERAL."""
+    return limpa_cliente(cliente) in ("GERAL", "CLIENTE", "GENERICO", "GENÉRICO")
+
+
 def nome_ficheiro(b, cliente="GERAL", ext="pdf"):
     _, suf = ident(b)
     return f"NINF_{limpa_cliente(cliente)}_{data_iso(b['data']).strftime('%Y%m%d')}_{suf}.{ext}"
@@ -241,8 +246,8 @@ def gerar_pdf(b, out):
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
     from reportlab.pdfgen import canvas as rl_canvas
-    from reportlab.platypus import (KeepTogether, Paragraph, SimpleDocTemplate, Spacer,
-                                    Table, TableStyle)
+    from reportlab.platypus import (CondPageBreak, KeepTogether, Paragraph, SimpleDocTemplate,
+                                    Spacer, Table, TableStyle)
 
     R, B, I = registar_letra()
     numero, _ = ident(b)
@@ -339,14 +344,19 @@ def gerar_pdf(b, out):
             fts.append(P(("&bull;&nbsp;" if len(n["fontes"]) > 1 else "") +
                          f"<link href='{esc(f['url'])}' color='{NAVY}'><u>{esc(f.get('titulo') or f['url'])}</u></link>{dd}"))
         linhas.append(["Fontes", fts])
-        t = Table([[P(esc(a), "lab"), c] for a, c in linhas], colWidths=[34 * mm, largura - 34 * mm])
-        t.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (0, -1), C(LIGHT)), ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LINEBELOW", (0, 0), (-1, -2), 0.4, C(RULE)), ("BOX", (0, 0), (-1, -1), 0.6, C(RULE)),
-            ("TOPPADDING", (0, 0), (-1, -1), 3.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
-            ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ]))
-        story += [KeepTogether(cab + [t]), Spacer(1, 12)]
+        def quadro(rows):
+            t = Table([[P(esc(a), "lab"), c] for a, c in rows], colWidths=[34 * mm, largura - 34 * mm])
+            t.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (0, -1), C(LIGHT)), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LINEBELOW", (0, 0), (-1, -2), 0.4, C(RULE)), ("BOX", (0, 0), (-1, -1), 0.6, C(RULE)),
+                ("TOPPADDING", (0, 0), (-1, -1), 3.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
+                ("LEFTPADDING", (0, 0), (-1, -1), 6),
+            ]))
+            return t
+        # Paginação: a notícia começa onde houver pelo menos ~60 mm livres (senão, página nova);
+        # o título, a fase, o resumo e a 1.ª linha do quadro ficam juntos; o resto do quadro
+        # parte-se entre páginas linha a linha. Assim não ficam páginas meio vazias nem títulos órfãos.
+        story += [CondPageBreak(60 * mm), KeepTogether(cab + [quadro(linhas[:1])]), quadro(linhas[1:]), Spacer(1, 12)]
 
     # ----- seguimento, calendário, em observação
     if b.get("seguimento"):
@@ -451,6 +461,7 @@ def gerar_email(b, d, pdf_nome):
     if len(assunto) > 110:
         assunto = assunto[:107].rstrip(" ,") + "…"
     saud = d.get("saudacao") or "Caro Cliente"
+    destaque = "Em destaque" if generico(d.get("cliente")) else f"Em destaque para a {d['cliente']}"
     outras = [n for n in b["noticias"] if n["id"] not in {x["id"] for x in dest}]
 
     # ---- HTML (tabelas e estilos em linha, para os clientes de email)
@@ -467,7 +478,7 @@ def gerar_email(b, d, pdf_nome):
     a(f"<p style=\"margin:0 0 10px 0\">{esc(saud)},</p>")
     if d.get("intro"):
         a(f"<p style=\"margin:0 0 14px 0\">{esc(d['intro'])}</p>")
-    a(f"<p style=\"margin:0 0 6px 0;font-weight:bold;color:{NAVY}\">Em destaque para a {esc(d['cliente'])}</p>")
+    a(f"<p style=\"margin:0 0 6px 0;font-weight:bold;color:{NAVY}\">{esc(destaque)}</p>")
     a("</td></tr>")
     for x in dest:
         n = por_id[x["id"]]
@@ -508,7 +519,7 @@ def gerar_email(b, d, pdf_nome):
     T = [f"{saud},", ""]
     if d.get("intro"):
         T += [d["intro"], ""]
-    T += [f"Em destaque para a {d['cliente']}:", ""]
+    T += [destaque + ":", ""]
     for x in dest:
         n = por_id[x["id"]]
         T += [f"- {n['titulo']} [{FASES[n['fase']][0]}]", f"  {n['em_resumo']}",
