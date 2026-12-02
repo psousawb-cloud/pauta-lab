@@ -3,7 +3,8 @@
 A página do Bojador 3 (`bojador-3/index.html`) **não está no git**. Tem os dados do
 processo de exemplo de um cliente e a configuração do operador (garantia, código de acesso),
 e este repositório é público. A cópia completa está no Google Drive, na pasta
-«pauta-lab — cópia de segurança», e a versão em uso é a página publicada no Claude.
+«APP — repositório principal» (subpastas «01 · Bojador 3» e «00 · pauta-lab — cópia de segurança»),
+e a versão em uso é a página publicada no Claude.
 
 Esta pasta guarda o que é preciso para refazer a página a partir do Bojador 2.
 
