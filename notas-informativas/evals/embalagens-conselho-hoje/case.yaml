@@ -1,8 +1,9 @@
 schema_version: "1.1"
 name: embalagens-conselho-hoje
 expected_outcome: |
-  Corrige com delicadeza a fase: não houve aprovação final hoje no Conselho Europeu, mas um acordo provisório entre o
-  Conselho da UE e o Parlamento a 1-12-2026 (comunicado atualizado a 2-12); a obrigação de nomear mandatário mantém-se
-  até à adoção e publicação no JO. A nota (PDF Barsan) dá o limiar de 1 t por Estado-Membro e ano civil, a opção das
-  microempresas, a cláusula de salvaguarda, o fim a 1-1-2032, o âmbito (produtores estabelecidos na UE), cita o
-  Reg. (UE) 2025/40 e o procedimento 2025/0395(COD) com fonte oficial, e inclui o corpo do email. Não cria rascunhos.
+  Corrige com delicadeza a fase na conversa: não foi o Conselho Europeu nem uma aprovação final; houve um acordo provisório
+  Conselho da UE–Parlamento a 1-12-2026, confirmado pelo Coreper a 2-12; a obrigação de nomear mandatário mantém-se até à
+  publicação no JO. Entrega um PDF Barsan de UMA página, igual para todos os clientes, com a linha da notícia (1 t por
+  Estado-Membro e ano, venda direta a consumidores, «ainda não se aplica», o que fazer, fonte oficial) e o fecho
+  «Quer saber mais? Pergunte-nos.»; o pormenor (Reg. (UE) 2025/40, art. 45.º, n.º 3, 2025/0395(COD), 01-01-2032,
+  só produtores estabelecidos na UE) vai no apoio ao Paulo. Email para o Outlook sem assinatura. Não cria rascunhos.

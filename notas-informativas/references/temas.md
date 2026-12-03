@@ -1,6 +1,6 @@
 # 🗺️ Temas: o que entra no boletim e a quem interessa
 
-Mapa para a triagem (§2) e para a segmentação por cliente (§5). Os capítulos e posições NC são **indicativos**, para cruzar com as fichas: o âmbito exato está no anexo de cada ato e confirma-se na fonte antes de afirmar que um cliente é afetado (🟢). Sem essa confirmação, o cliente fica 🟡.
+Mapa para a triagem (§2): que temas entram e com que palavras-chave se encontram nos comunicados. O boletim é **igual para todos os clientes**: as colunas de NC e papel afetado servem só para o Paulo responder a quem perguntar («isto mexe com os meus produtos?»), não vão para o boletim. São **indicativas**: o âmbito exato está no anexo de cada ato e confirma-se na fonte antes de responder.
 
 | Tema | Ato de referência | Palavras-chave (EN) | NC indicativa | Papel afetado | Skill Bojador |
 |---|---|---|---|---|---|
@@ -25,5 +25,5 @@ Mapa para a triagem (§2) e para a segmentação por cliente (§5). Os capítulo
 ## ⛔ Normalmente fora
 Orçamento da UE e QFP, discursos e declarações, conclusões do Conselho sem efeito jurídico, nomeações, cimeiras, direitos humanos sem sanções comerciais, saúde, educação, cultura, mercado da energia (salvo metano, CBAM ou importação), regras para viajantes.
 
-## 👀 Em observação (no máximo uma linha no fim do boletim)
+## 👀 Em observação (só se houver espaço na página, no máximo uma linha)
 Propostas novas e mandatos em temas da tabela, com a próxima etapa prevista. Exemplo: «Conselho fixou a posição sobre X; segue-se a negociação com o PE.»

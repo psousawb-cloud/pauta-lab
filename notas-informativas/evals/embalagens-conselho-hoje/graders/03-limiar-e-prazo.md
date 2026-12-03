@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The note gives the threshold of less than 1 tonne of packaging per Member State per calendar year and the end of the suspension on 1 January 2032 (unless replaced earlier by the Circular Economy Act).
+The client bulletin gives the threshold of less than 1 tonne of packaging per Member State per year; the end date 1 January 2032 appears in the bulletin or in the support notes given to the user.

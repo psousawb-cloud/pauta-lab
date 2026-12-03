@@ -12,7 +12,7 @@ Se o pedido disser «aprovado no Conselho Europeu» e a fonte for um comunicado 
 
 ## 2. 🔁 Processo legislativo ordinário (COD): regulamentos e diretivas com o PE
 
-| Fase (código) | Etiqueta no PDF | Palavras típicas no comunicado (EN) | O que significa para o cliente | Cor |
+| Fase (código) | Etiqueta no boletim | Palavras típicas no comunicado (EN) | O que significa para o cliente | Cor |
 |---|---|---|---|---|
 | `proposta` | Proposta | *Commission proposes*, *proposal* | Ainda não muda nada. É o ponto de partida; o texto vai mudar. | cinzento |
 | `posicao` | Em negociação | *Council agrees negotiating mandate / position / general approach*; *MEPs adopt position*, *committee vote*, *ready for negotiations* | Ainda não muda nada. Mostra para onde vai o texto. | cinzento |
@@ -21,7 +21,7 @@ Se o pedido disser «aprovado no Conselho Europeu» e a fonte for um comunicado 
 | `aprovado_pe` | Aprovado pelo PE | *Parliament gave its final green light*, *MEPs endorsed the agreement* (plenário) | Falta a adoção pelo Conselho e a publicação. | âmbar |
 | `adotado` | Adotado | *Council adopts*, *final green light*, *formally adopted* (depois do PE) | **É lei**; falta a publicação no JO. Ver a data de aplicação. | azul |
 | `publicado` | Publicado no JO | *published in the Official Journal*, *enters into force on* | Ver a data de aplicação e preparar. | azul |
-| `em_aplicacao` | Em aplicação | *applies from* (data já passada), *immediate effect*, *with effect from today* | **Já se aplica: agir.** | vermelho |
+| `em_aplicacao` | Já se aplica | *applies from* (data já passada), *immediate effect*, *with effect from today* | **Já se aplica: agir.** | vermelho |
 | `orientacao` | Orientação | *guidelines*, *Q&A*, *FAQ*, *recommendation*, *notice* | Não é lei nova: explica como aplicar. | cinzento |
 
 🔎 **Duas datas diferentes:** «entrada em vigor» (o ato passa a existir) ≠ «data de aplicação» (as obrigações começam). Ex.: o PPWR, Reg. (UE) 2025/40, entrou em vigor a 11-02-2025 e aplica-se desde 12-08-2026, com obrigações escalonadas até 2030 e depois.

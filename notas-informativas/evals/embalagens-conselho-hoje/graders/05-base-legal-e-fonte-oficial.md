@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The note cites Regulation (EU) 2025/40 (PPWR) and the procedure 2025/0395(COD) or the Commission proposal, and links at least one official Council, Parliament or Commission page with its date.
+The bulletin links an official Council, Parliament or Commission page with its date, and the reply to the user cites Regulation (EU) 2025/40 (PPWR) and procedure 2025/0395(COD).
